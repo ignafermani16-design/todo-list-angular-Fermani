@@ -1,0 +1,17 @@
+<div class="flex gap-3 mb-8">
+
+  <input
+    [(ngModel)]="taskTitle"
+    type="text"
+    placeholder="Nueva tarea..."
+    class="flex-1 bg-[#1f2937] border border-gray-700 text-white p-4 rounded-2xl outline-none focus:border-blue-500 transition"
+  />
+
+  <button
+    (click)="addTask()"
+    class="bg-blue-900 hover:bg-blue-800 text-white px-6 rounded-2xl transition shadow-lg"
+  >
+    Agregar
+  </button>
+
+</div>
