@@ -10,6 +10,7 @@ export interface Task {
   title: string;
   completed: boolean;
   createdAt: Date;
+  priority: string;
 }
 
 @Component({
@@ -25,15 +26,18 @@ export interface Task {
 })
 export class App {
 
+  filter = 'all';
+
   tasks: Task[] = [];
 
-  addTask(title: string) {
+  addTask(data: { title: string, priority: string }) {
 
-    if(title.trim() === '') return;
+    if(data.title.trim() === '') return;
 
     this.tasks.push({
       id: Date.now(),
-      title,
+      title: data.title,
+      priority: data.priority,
       completed: false,
       createdAt: new Date()
     });
@@ -54,6 +58,19 @@ export class App {
 
   get pendingTasks() {
     return this.tasks.filter(task => !task.completed).length;
+  }
+
+  get filteredTasks() {
+
+    if(this.filter === 'completed') {
+      return this.tasks.filter(task => task.completed);
+    }
+
+    if(this.filter === 'pending') {
+      return this.tasks.filter(task => !task.completed);
+    }
+
+    return this.tasks;
   }
 
 }

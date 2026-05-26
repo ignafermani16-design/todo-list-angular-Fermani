@@ -13,6 +13,31 @@
       {{ task.title }}
     </p>
 
+    <p class="text-sm mt-1">
+
+      <span
+        *ngIf="task.priority === 'Alta'"
+        class="text-red-400"
+      >
+        🔴 Alta
+      </span>
+
+      <span
+        *ngIf="task.priority === 'Media'"
+        class="text-yellow-400"
+      >
+        🟡 Media
+      </span>
+
+      <span
+        *ngIf="task.priority === 'Baja'"
+        class="text-green-400"
+      >
+        🟢 Baja
+      </span>
+
+    </p>
+
     <small class="text-gray-400">
       {{ task.createdAt | date:'short' }}
     </small>

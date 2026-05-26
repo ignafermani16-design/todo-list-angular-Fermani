@@ -7,6 +7,15 @@
     class="flex-1 bg-[#1f2937] border border-gray-700 text-white p-4 rounded-2xl outline-none focus:border-blue-500 transition"
   />
 
+  <select
+    [(ngModel)]="priority"
+    class="bg-[#1f2937] border border-gray-700 text-white px-4 rounded-2xl outline-none"
+  >
+    <option>Alta</option>
+    <option>Media</option>
+    <option>Baja</option>
+  </select>
+
   <button
     (click)="addTask()"
     class="bg-blue-900 hover:bg-blue-800 text-white px-6 rounded-2xl transition shadow-lg"

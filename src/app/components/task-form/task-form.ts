@@ -11,13 +11,23 @@ export class TaskForm {
 
   taskTitle = '';
 
-  @Output() taskCreated = new EventEmitter<string>();
+  priority = 'Media';
+
+  @Output() taskCreated = new EventEmitter<{
+    title: string,
+    priority: string
+  }>();
 
   addTask() {
 
-    this.taskCreated.emit(this.taskTitle);
+    this.taskCreated.emit({
+      title: this.taskTitle,
+      priority: this.priority
+    });
 
     this.taskTitle = '';
+
+    this.priority = 'Media';
   }
 
 }
